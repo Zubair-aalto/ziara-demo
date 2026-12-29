@@ -22,6 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 h1,h2,.brand,.name{font-stretch:125%;text-transform:uppercase;font-weight:650;letter-spacing:-.02em;line-height:.96;text-wrap:balance}
 header{position:sticky;top:0;z-index:5;height:72px;margin-bottom:-72px;display:flex;align-items:center;gap:12px;padding:0 var(--pad);transition:color .4s var(--ease)}
 header.ink{color:var(--ink)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:var(--espresso);transition:opacity .3s var(--ease)}header.solid::before{opacity:1}header.ink::before{opacity:1;background:var(--paper)}
 .brand{font-size:16px;letter-spacing:.02em;margin-right:auto;white-space:nowrap}
 nav{display:none;gap:32px;font-size:16px;font-weight:500}
 .under{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:4px;transition:background-size .4s var(--ease)}.under:hover{background-size:100% 1px}
@@ -57,7 +58,8 @@ header .btn{height:40px;padding:0 18px;font-size:14px;transition:background-colo
 .menu h2{font-size:clamp(40px,11.4vw,56px)}.visit h2{font-size:clamp(22px,7.4vw,56px)}
 .menu ul{list-style:none;padding:0;margin-top:48px;border-top:1px solid var(--line)}
 .menu li{border-bottom:1px solid var(--line);padding:18px 0;font-size:24px;font-weight:550;font-stretch:112%;letter-spacing:-.01em;line-height:1.2}
-.note{margin-top:24px;color:var(--ink2);font-size:16px;max-width:44ch}
+.halal{margin-top:32px;font-size:20px;font-weight:600}dd small{display:block;margin-top:4px;font-size:16px;font-weight:400;font-stretch:100%;color:#eadccb}
+.note{margin-top:16px;color:var(--ink2);font-size:16px;max-width:44ch}
 .menu figure{overflow:hidden;height:86svh}.menu img{width:100%;height:112%;object-fit:cover;display:block;will-change:transform}
 
 .visit{position:relative;background:var(--espresso);overflow:hidden}
@@ -71,7 +73,7 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
 @media(min-width:900px),(min-aspect-ratio:1/1){.pin{background-image:url(img/first-wide.webp)}.ring.phone{display:none}.ring.wide{display:block}
   .shade{background:linear-gradient(90deg,#0f0906a8,#0f090640 45%,#0f090600 62%),linear-gradient(#0f090640,#0f090600 20%,#0f090600 70%,#0f090680)}}
 @media(min-width:900px){
-  :root{--pad:56px}.brand{font-size:18px}header.ink .brand{color:var(--foam)}nav{display:flex}header{gap:32px}header .btn{padding:0 22px;font-size:16px}.lang{font-size:16px}
+  :root{--pad:56px}.brand{font-size:18px}header.ink .brand{color:var(--foam)}header.ink::before{background:linear-gradient(90deg,#0f0906b3 41.6667%,var(--paper) 41.6667%)}nav{display:flex}header{gap:32px}header .btn{padding:0 22px;font-size:16px}.lang{font-size:16px}
   .beat{padding-bottom:88px}.beat h1{font-size:clamp(64px,7.6vw,132px);max-width:9ch}.beat h2{font-size:clamp(56px,6.4vw,112px);max-width:11ch}.beat p{font-size:20px;margin-top:28px}
   .beat.top{bottom:auto;top:0;padding:128px var(--pad) 200px}.beat.top h2{max-width:none;white-space:nowrap}.beat.top p{max-width:none;margin-top:20px}.beat.top::before{background:linear-gradient(#0f0906d9,#0f090699 45%,#0f090600)}
   .stage .in{padding-bottom:72px}.name{font-size:clamp(44px,5.3vw,96px);max-width:8.4ch;min-height:3em}
@@ -79,9 +81,9 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
   .menu{display:grid;grid-template-columns:5fr 7fr}.menu figure{height:auto;min-height:100svh;position:relative}.menu img{position:absolute;inset:0;height:112%}
   .menu .in{padding:160px 96px 128px}.menu h2{font-size:clamp(56px,5.6vw,96px)}.menu li{font-size:32px;padding:22px 0}
   footer{min-height:124px}
-  .visit picture{position:absolute;inset:0}.visit picture img{height:100%;object-position:50% 50%}.visit picture::after{background:linear-gradient(#0f0906cc,#0f090633 45%,#0f0906b3 80%,#0f0906f2)}
-  .visit .in{min-height:max(100svh - 124px,560px);margin:0;padding:136px var(--pad) 72px;display:flex;flex-direction:column}.visit .top{display:flex;justify-content:space-between;align-items:end;gap:32px}.visit .btn{margin:0 0 8px}.visit h2{font-size:clamp(52px,6vw,112px)}
-  dl{margin-top:auto;padding-top:96px;grid-template-columns:repeat(3,auto);justify-content:space-between}dt{color:#e0d0bd}
+  .visit picture{position:absolute;inset:0 0 auto}.visit picture img{height:100svh;min-height:640px;object-position:50% 100%}.visit picture::after{background:linear-gradient(#0f090680,#0f090600 24%,#0f090600 82%,#0f0906),linear-gradient(90deg,#0f0906b3,#0f090600 62%)}
+  .visit .in{margin:0;padding:136px var(--pad) 72px}.visit .top{min-height:max(100svh - 136px,504px)}.visit h2{font-size:clamp(52px,6vw,112px)}
+  dl{margin-top:0;padding-top:56px;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:36px 48px}dt{color:#e0d0bd}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.js .rise{opacity:1;transform:none}}
 </style>
@@ -101,7 +103,7 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
     <svg class="ring wide" viewBox="0 0 2880 1620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><path id="wt" d="M822 810a618 618 0 0 1 1236 0"/><path id="wb" d="M764 810a676 676 0 0 0 1352 0"/></defs><text font-size="82"><textPath href="#wt" startOffset="50%" text-anchor="middle">ZIARA’S CAFE</textPath></text><text font-size="82"><textPath href="#wb" startOffset="50%" text-anchor="middle">FRIENDS &amp; COFFEE</textPath></text></svg>
     <svg class="ring phone" viewBox="0 0 1296 2304" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><path id="pt" d="M298 1152a350 350 0 0 1 700 0"/><path id="pb" d="M264 1152a384 384 0 0 0 768 0"/></defs><text font-size="50"><textPath href="#pt" startOffset="50%" text-anchor="middle">ZIARA’S CAFE</textPath></text><text font-size="50"><textPath href="#pb" startOffset="50%" text-anchor="middle">FRIENDS &amp; COFFEE</textPath></text></svg>
     <div class="beat" data-in="-1" data-out=".17"><h1>Ystäviä ja kahvia</h1><p>Laadukasta kahvia, tuoreita leivonnaisia ja herkullisia aamupaloja Punavuoressa.</p><a class="btn" href="#kahvila">Tule käymään</a></div>
-    <div class="beat" data-in=".55" data-out=".74"><h2>Kodikas tunnelma</h2><p>Istu alas ja jää hetkeksi.</p></div>
+    <div class="beat" data-in=".55" data-out=".74"><h2>Kodikas tunnelma</h2><p>Tiiliseinä, vehreä katto ja pehmeät nahkatuolit.</p></div>
     <div class="beat top" data-in=".83" data-out="2"><h2>Seitsemän juomaa</h2><p>Kuplalaseissa, jokainen omissa väreissään.</p></div>
   </div></div>
 
@@ -113,26 +115,31 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
   <section class="menu" id="valikoima">
     <figure><img src="img/cup.webp" alt="Kahvikuppi, jonka maitovaahto muodostaa kahvilan logon" width="1296" height="2304" loading="lazy"></figure>
     <div class="in"><h2 class="rise">Mitä saisi olla?</h2>
-      <ul class="rise"><li>Aamupalat</li><li>Kahvit</li><li>Matcha</li><li>Leivonnaiset</li><li>Pannukakut</li><li>Kuplavohvelit</li><li>Täytetyt bagelit</li><li>Salaatit</li></ul>
+      <ul class="rise"><li>Aamupalat ja brunssi</li><li>Kahvit</li><li>Teddy Bear -latte</li><li>Matcha ja tee</li><li>Ranskalainen paahtoleipä</li><li>Pannukakut ja letut</li><li>Kuplavohvelit</li><li>Kakut ja leivonnaiset</li><li>Täytetyt bagelit</li><li>Salaatit</li></ul>
+      <p class="halal rise">Kaikki ruoka on halal.</p>
       <p class="note rise">Hinnat ja omat kuvanne lisätään tähän.</p></div>
   </section>
 
   <section class="visit" id="kahvila">
-    <picture><source media="(min-width:900px)" srcset="img/visit-wide.webp"><img src="img/visit-phone.webp" alt="" loading="lazy" width="1296" height="2304"></picture>
+    <picture><source media="(min-width:900px)" srcset="img/visit-wide.webp?v=2"><img src="img/visit-phone.webp?v=2" alt="" loading="lazy" width="1296" height="2304"></picture>
     <div class="in"><div class="top rise"><h2>Nähdään<br>Albertinkadulla</h2>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Ziara%27s+Cafe+Albertinkatu+10+00150+Helsinki">Katso reitti</a></div>
       <dl>
-        <div><dt>Avoinna</dt><dd>ti–su 10–19</dd></div>
-        <div><dt>Osoite</dt><dd>Albertinkatu 10, 00150 Helsinki</dd></div>
+        <div><dt>Avoinna</dt><dd>ti–la 10–19, su 10–18<small>Maanantaisin suljettu</small></dd></div>
+        <div><dt>Brunssi</dt><dd>la–su 10–14</dd></div>
+        <div><dt>Puhelin</dt><dd><a class="under" href="tel:+358447154388">044 715 4388</a><small>Pöydän voi varata</small></dd></div>
+        <div><dt>Osoite</dt><dd>Albertinkatu 10, 00150 Helsinki<small>Esteetön sisäänkäynti, pöytiä myös ulkona</small></dd></div>
+        <div><dt>Google</dt><dd>4,4 / 5<small>331 arvostelua</small></dd></div>
         <div><dt>Instagram</dt><dd><a class="under" href="https://www.instagram.com/ziarascafe/">@ziarascafe</a></dd></div>
       </dl></div>
   </section>
 </main>
-<footer>Esittelyversion teki <a href="https://zubair-aalto.github.io/">Muhammad Zubair Farooqi</a>. Kuvat ovat tietokoneella mallinnettuja. Tiedot on poimittu kahvilan Instagramista ja julkisista hakemistoista joulukuussa 2026. Sivu poistetaan pyynnöstä.</footer>
+<footer>Esittelyversion teki <a href="https://zubair-aalto.github.io/">Muhammad Zubair Farooqi</a>. Kuvat ovat tietokoneella mallinnettuja. Tiedot on poimittu kahvilan Google-profiilista, Instagramista ja Facebookista 29.12.2026. Sivu poistetaan pyynnöstä.</footer>
 <script type="module">
 import { Film } from './film.js?v=5';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
+const meet = document.querySelector('.visit h2');
 const wide = matchMedia('(min-width:900px),(min-aspect-ratio:1/1)').matches, kind = wide ? 'wide' : 'phone';
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (x) => Math.max(0, Math.min(1, x)), ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -181,7 +188,7 @@ function frame(t) {
   }
   const ro = ease(.335, .385, cur) * (1 - ease(.465, .495, cur));
   for (const r of rings) { r.style.opacity = ro; r.style.visibility = ro > .01 ? 'visible' : 'hidden'; }
-  const m = menu.getBoundingClientRect(); head.classList.toggle('ink', m.top < 36 && m.bottom > 36 && !(innerWidth < 900 && cup.parentNode.getBoundingClientRect().bottom > 36));
+  const m = menu.getBoundingClientRect(); head.classList.toggle('solid', meet.getBoundingClientRect().top < 80); head.classList.toggle('ink', m.top < 36 && m.bottom > 36 && !(innerWidth < 900 && cup.parentNode.getBoundingClientRect().bottom > 36));
   if (!still && m.top < innerHeight && m.bottom > 0) cup.style.transform = `translateY(${(-10.7 * clamp((innerHeight - m.top) / (m.height + innerHeight))).toFixed(2)}%)`;
   if (pour(t) || cur !== want || intro < 1) kick();
 }
