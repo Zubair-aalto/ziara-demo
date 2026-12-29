@@ -11,7 +11,7 @@ export class Film {
     if (w && h && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; this.shown = -1; this.paint(); }
   }
   async load(opening, lasts, ready) {
-    const index = await (await fetch(this.src + '.json?v=5')).json();
+    const index = await (await fetch(this.src + '.json?v=6')).json();
     let sum = index.start; this.starts = index.sizes.map((n) => (sum += n) - n); this.count = index.sizes.length; this.marks = index.marks || [[0, 0], [1, this.count - 1]];
     const config = { codec: index.codec, description: Uint8Array.from(atob(index.setup), (c) => c.charCodeAt(0)), optimizeForLatency: true };
     const able = 'VideoDecoder' in window && (await VideoDecoder.isConfigSupported(config).catch(() => null))?.supported;
@@ -19,7 +19,7 @@ export class Film {
     this.decoder = new VideoDecoder({ output: (f) => this.take(f), error: () => this.fallback(ready) }); this.decoder.configure(config);
     this.bytes = new Uint8Array(sum); this.index = index;
     const enough = this.starts[Math.min(this.count - 1, Math.ceil(this.place(opening)) + index.group)];
-    const reader = (await fetch(this.src + '.mp4?v=5')).body.getReader(), begun = performance.now(); let told = false;
+    const reader = (await fetch(this.src + '.mp4?v=6')).body.getReader(), begun = performance.now(); let told = false;
     for (;;) {
       const { done, value } = await reader.read(); if (done) break;
       this.bytes.set(value.subarray(0, sum - this.loaded), this.loaded); this.loaded = Math.min(sum, this.loaded + value.length);
@@ -79,7 +79,7 @@ export class Film {
   }
   fallback(ready) {
     if (this.video) return;
-    const v = this.video = document.createElement('video'); v.muted = v.playsInline = true; v.preload = 'auto'; v.src = this.src + '.mp4?v=5';
+    const v = this.video = document.createElement('video'); v.muted = v.playsInline = true; v.preload = 'auto'; v.src = this.src + '.mp4?v=6';
     v.addEventListener('seeked', () => { this.shown = -1; this.paint(); }); v.addEventListener('loadeddata', () => { this.shown = -1; this.paint(); ready(); }, { once: true });
   }
   paint() {

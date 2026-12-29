@@ -32,7 +32,7 @@ header .btn{height:40px;padding:0 18px;font-size:14px;transition:background-colo
 .lang{font-size:14px;font-weight:600;padding:12px 6px}
 
 .film{position:relative;height:560svh}
-.pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#0f0906 url(img/first-phone.webp) center/cover}
+.pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#0f0906 url(img/first-phone.webp?v=2) center/cover}
 .pin canvas,.ring{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pin::before{content:"";position:absolute;inset:0 0 auto;height:160px;z-index:1;background:linear-gradient(#0f0906b3,#0f090600);pointer-events:none}
 .ring{opacity:0;visibility:hidden;will-change:opacity}.ring text{fill:var(--foam);font-family:Archivo;font-stretch:125%;font-weight:700;letter-spacing:.09em}
@@ -70,7 +70,7 @@ dl{margin-top:56px;display:grid;gap:28px}dt{color:var(--steam);font-size:16px}dd
 footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top:1px solid #f5ecdd1f}footer a{text-decoration:underline;text-underline-offset:4px}
 .js .rise{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.js .rise.in-view{opacity:1;transform:none}
 
-@media(min-width:900px),(min-aspect-ratio:1/1){.pin{background-image:url(img/first-wide.webp)}.ring.phone{display:none}.ring.wide{display:block}
+@media(min-width:900px),(min-aspect-ratio:1/1){.pin{background-image:url(img/first-wide.webp?v=2)}.ring.phone{display:none}.ring.wide{display:block}
   .shade{background:linear-gradient(90deg,#0f0906a8,#0f090640 45%,#0f090600 62%),linear-gradient(#0f090640,#0f090600 20%,#0f090600 70%,#0f090680)}}
 @media(min-width:900px){
   :root{--pad:56px}.brand{font-size:18px}header.ink .brand{color:var(--foam)}header.ink::before{background:linear-gradient(90deg,#0f0906b3 41.6667%,var(--paper) 41.6667%)}nav{display:flex}header{gap:32px}header .btn{padding:0 22px;font-size:16px}.lang{font-size:16px}
@@ -113,7 +113,7 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
   </div></section>
 
   <section class="menu" id="valikoima">
-    <figure><img src="img/cup.webp" alt="A coffee cup with the cafe’s logo in the milk foam" width="1296" height="2304" loading="lazy"></figure>
+    <figure><img src="img/cup.webp?v=2" alt="A coffee cup with a leaf poured in milk foam" width="1296" height="2304" loading="lazy"></figure>
     <div class="in"><h2 class="rise">What would you like?</h2>
       <ul class="rise"><li>Breakfast and brunch</li><li>Coffee</li><li>Teddy Bear latte</li><li>Matcha and tea</li><li>French toast</li><li>Pancakes and crepes</li><li>Bubble waffles</li><li>Cakes and pastries</li><li>Filled bagels</li><li>Salads</li></ul>
       <p class="halal rise">All food is halal.</p>
@@ -121,7 +121,7 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
   </section>
 
   <section class="visit" id="kahvila">
-    <picture><source media="(min-width:900px)" srcset="img/visit-wide.webp?v=2"><img src="img/visit-phone.webp?v=2" alt="" loading="lazy" width="1296" height="2304"></picture>
+    <picture><source media="(min-width:900px)" srcset="img/visit-wide.webp?v=3"><img src="img/visit-phone.webp?v=3" alt="" loading="lazy" width="1296" height="2304"></picture>
     <div class="in"><div class="top rise"><h2>See you on<br>Albertinkatu</h2>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Ziara%27s+Cafe+Albertinkatu+10+00150+Helsinki">Get directions</a></div>
       <dl>
@@ -136,7 +136,7 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
 </main>
 <footer>Demo made by <a href="https://zubair-aalto.github.io/">Muhammad Zubair Farooqi</a>. The pictures are computer-generated. Details were taken from the cafe’s Google profile, Instagram and Facebook on 29 December 2026. This page will be removed on request.</footer>
 <script type="module">
-import { Film } from './film.js?v=5';
+import { Film } from './film.js?v=6';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const meet = document.querySelector('.visit h2');
