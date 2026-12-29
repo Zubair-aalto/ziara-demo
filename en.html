@@ -129,7 +129,7 @@ footer{padding:28px var(--pad) 48px;font-size:14px;color:var(--steam);border-top
 </main>
 <footer>Demo made by <a href="https://zubair-aalto.github.io/">Muhammad Zubair Farooqi</a>. The pictures are computer-generated. Details were taken from the cafe’s Instagram and public listings in December 2026. This page will be removed on request.</footer>
 <script type="module">
-import { Film } from './film.js';
+import { Film } from './film.js?v=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const wide = matchMedia('(min-width:900px),(min-aspect-ratio:1/1)').matches, kind = wide ? 'wide' : 'phone';
@@ -164,14 +164,14 @@ function pour(time) {
 const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
 $$('.rise').forEach((e) => seen.observe(e));
 
-const film = new Film($('.pin canvas'), { src: `film/${kind}`, keep: wide ? 24 : 16, maxDpr: wide ? 2 : 3 });
+const film = new Film($('.pin canvas'), { src: `film/${kind}`, keep: wide ? 32 : 24, maxDpr: wide ? 2 : 3 });
 const root = $('#film'), beats = $$('.beat').map((el) => ({ el, a: +el.dataset.in, b: +el.dataset.out })), rings = $$('.ring'), head = $('header'), menu = $('.menu'), cup = $('.menu img');
 const OPEN = .12; let intro = still ? 1 : 0, cur = 0, last = 0, raf = 0, ready = false;
 const target = () => { const r = root.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
 function frame(t) {
   raf = 0; const real = Math.max(0, (t - last) / 1000), dt = Math.min(real, .05) || .016; last = t;
   const want = target(); cur += (want - cur) * (still ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(want - cur) < .0002) cur = want;
-  if (ready && intro < 1) intro = Math.min(1, intro + Math.min(real, .4) / 2.8);
+  if (ready && intro < 1) intro = Math.min(1, intro + dt / 2.8);
   film.seek(OPEN * ease(0, 1, intro) + (1 - OPEN) * cur);
   for (const { el, a, b } of beats) {
     const o = a < 0 ? 1 - ease(b - .07, b, cur) : ease(a, a + .05, cur) * (1 - ease(b - .05, b, cur));

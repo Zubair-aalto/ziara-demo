@@ -11,29 +11,39 @@ export class Film {
     if (w && h && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; this.shown = -1; this.paint(); }
   }
   async load(opening, ready) {
-    const index = await (await fetch(this.src + '.json')).json();
-    let sum = index.start; this.starts = index.sizes.map((n) => (sum += n) - n); this.count = index.sizes.length;
+    const index = await (await fetch(this.src + '.json?v=2')).json();
+    let sum = index.start; this.starts = index.sizes.map((n) => (sum += n) - n); this.count = index.sizes.length; this.marks = index.marks || [[0, 0], [1, this.count - 1]];
     const config = { codec: index.codec, description: Uint8Array.from(atob(index.setup), (c) => c.charCodeAt(0)), optimizeForLatency: true };
     const able = 'VideoDecoder' in window && (await VideoDecoder.isConfigSupported(config).catch(() => null))?.supported;
     if (!able) return this.fallback(ready);
     this.decoder = new VideoDecoder({ output: (f) => this.take(f), error: () => this.fallback(ready) }); this.decoder.configure(config);
     this.bytes = new Uint8Array(sum); this.index = index;
-    const enough = this.starts[Math.min(this.count - 1, Math.ceil(opening * this.count) + index.group)];
-    const reader = (await fetch(this.src + '.mp4')).body.getReader(); let told = false;
+    const enough = this.starts[Math.min(this.count - 1, Math.ceil(this.place(opening)) + index.group)];
+    const reader = (await fetch(this.src + '.mp4?v=2')).body.getReader(); let told = false;
     for (;;) {
       const { done, value } = await reader.read(); if (done) break;
       this.bytes.set(value.subarray(0, sum - this.loaded), this.loaded); this.loaded = Math.min(sum, this.loaded + value.length);
-      this.work(); if (!told && this.loaded >= enough) { told = true; ready(); }
+      this.work(); if (!told && this.loaded >= enough) { told = true; this.primed(ready); }
     }
-    if (!told) ready();
+    if (!told) this.primed(ready);
+  }
+  // Wait for the first pictures, so playback never starts ahead of the decoder
+  primed(ready) {
+    const n = Math.min(this.count, this.index.group * 3), t0 = performance.now();
+    const look = () => { if (this.video) return; this.work(); this.frames.size >= n || performance.now() - t0 > 3000 ? ready() : setTimeout(look, 30); }; look();
   }
   take(frame) {
     const n = Math.round(frame.timestamp / 1000);
     this.pending.push(createImageBitmap(frame).then((b) => { frame.close(); this.frames.get(n)?.close(); this.frames.set(n, b); this.paint(); }, () => frame.close()));
   }
+  // The film holds more frames where it moves fastest: marks say which frame sits at which position
+  place(p) {
+    const m = this.marks || [[0, 0], [1, 0]]; let i = 1; while (i < m.length - 1 && p > m[i][0]) i++;
+    const [a, x] = m[i - 1], [b, y] = m[i]; return x + (y - x) * (p - a) / (b - a);
+  }
   // p: 0..1 through the film
   seek(p) {
-    const f = Math.max(0, Math.min(1, p)) * Math.max(0, this.count - 1);
+    const f = this.place(Math.max(0, Math.min(1, p)));
     if (f !== this.at) this.way = f > this.at ? 1 : -1;
     this.at = f;
     if (this.video) { const t = (f + .5) / 60; if (!this.video.seeking && Math.abs(this.video.currentTime - t) > .008) this.video.currentTime = t; return; }
@@ -43,7 +53,7 @@ export class Film {
     const x = this.index; if (this.working || !x || this.decoder?.state !== 'configured') return;
     this.working = true;
     for (;;) {
-      const here = Math.floor(Math.round(this.at) / x.group), near = [0, 1, -1].map((d) => here + d * this.way).slice(0, Math.max(2, Math.floor(this.keep / x.group)));
+      const here = Math.floor(Math.round(this.at) / x.group), near = [0, 1, 2, -1].map((d) => here + d * this.way).slice(0, Math.max(2, Math.floor(this.keep / x.group)));
       const g = near.find((g) => {
         const end = Math.min(this.count, (g + 1) * x.group) - 1;
         if (g < 0 || g * x.group >= this.count || this.starts[end] + x.sizes[end] > this.loaded) return false;
@@ -61,7 +71,7 @@ export class Film {
   }
   fallback(ready) {
     if (this.video) return;
-    const v = this.video = document.createElement('video'); v.muted = v.playsInline = true; v.preload = 'auto'; v.src = this.src + '.mp4';
+    const v = this.video = document.createElement('video'); v.muted = v.playsInline = true; v.preload = 'auto'; v.src = this.src + '.mp4?v=2';
     v.addEventListener('seeked', () => { this.shown = -1; this.paint(); }); v.addEventListener('loadeddata', () => { this.shown = -1; this.paint(); ready(); }, { once: true });
   }
   paint() {
