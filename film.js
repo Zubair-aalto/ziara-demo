@@ -10,8 +10,8 @@ export class Film {
     const d = Math.min(devicePixelRatio || 1, this.maxDpr), w = Math.round(this.c.clientWidth * d), h = Math.round(this.c.clientHeight * d);
     if (w && h && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; this.shown = -1; this.paint(); }
   }
-  async load(opening, ready) {
-    const index = await (await fetch(this.src + '.json?v=2')).json();
+  async load(opening, lasts, ready) {
+    const index = await (await fetch(this.src + '.json?v=3')).json();
     let sum = index.start; this.starts = index.sizes.map((n) => (sum += n) - n); this.count = index.sizes.length; this.marks = index.marks || [[0, 0], [1, this.count - 1]];
     const config = { codec: index.codec, description: Uint8Array.from(atob(index.setup), (c) => c.charCodeAt(0)), optimizeForLatency: true };
     const able = 'VideoDecoder' in window && (await VideoDecoder.isConfigSupported(config).catch(() => null))?.supported;
@@ -19,13 +19,21 @@ export class Film {
     this.decoder = new VideoDecoder({ output: (f) => this.take(f), error: () => this.fallback(ready) }); this.decoder.configure(config);
     this.bytes = new Uint8Array(sum); this.index = index;
     const enough = this.starts[Math.min(this.count - 1, Math.ceil(this.place(opening)) + index.group)];
-    const reader = (await fetch(this.src + '.mp4?v=2')).body.getReader(); let told = false;
+    const reader = (await fetch(this.src + '.mp4?v=3')).body.getReader(), begun = performance.now(); let told = false;
     for (;;) {
       const { done, value } = await reader.read(); if (done) break;
       this.bytes.set(value.subarray(0, sum - this.loaded), this.loaded); this.loaded = Math.min(sum, this.loaded + value.length);
-      this.work(); if (!told && this.loaded >= enough) { told = true; this.primed(ready); }
+      this.work(); if (!told && this.ahead(enough, performance.now() - begun, lasts)) { told = true; this.primed(ready); }
     }
     if (!told) this.primed(ready);
+  }
+  // True once the opening can play to its end without catching up with the download
+  ahead(enough, spent, lasts) {
+    if (this.loaded >= enough) return true;
+    if (spent < 250 || this.loaded < this.starts[this.index.group * 4]) return false;
+    const rate = this.loaded / spent * .75;
+    for (let t = .1; t <= 1; t += .1) if (this.loaded + rate * lasts * t < enough * Math.min(1, t * t * (3 - 2 * t) + .06)) return false;
+    return true;
   }
   // Wait for the first pictures, so playback never starts ahead of the decoder
   primed(ready) {
@@ -71,7 +79,7 @@ export class Film {
   }
   fallback(ready) {
     if (this.video) return;
-    const v = this.video = document.createElement('video'); v.muted = v.playsInline = true; v.preload = 'auto'; v.src = this.src + '.mp4?v=2';
+    const v = this.video = document.createElement('video'); v.muted = v.playsInline = true; v.preload = 'auto'; v.src = this.src + '.mp4?v=3';
     v.addEventListener('seeked', () => { this.shown = -1; this.paint(); }); v.addEventListener('loadeddata', () => { this.shown = -1; this.paint(); ready(); }, { once: true });
   }
   paint() {
